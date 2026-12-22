@@ -1,4 +1,4 @@
-# Market Pair
+# Market Time Vim
 
 English and Korean trading clocks for the US and Korean markets on macOS 14 or later. All dates, hours and countdowns use Korea Standard Time. The clocks work offline using the Mac clock and a built-in calendar.
 
@@ -8,7 +8,7 @@ English and Korean trading clocks for the US and Korean markets on macOS 14 or l
 
 ## Install and update
 
-Extract the ZIP and move **Market Pair.app** into Applications. Launch it from there. The local build is ad-hoc signed and has no Apple notarization. Gatekeeper may block a downloaded copy. The source build instructions below work independently of the release ZIP.
+Extract the ZIP and move **Market Time Vim.app** into Applications. The published v1.8 ZIP contains **Market Pair.app**, the previous name. Launch the app from Applications. The local build is ad-hoc signed and has no Apple notarization. Gatekeeper may block a downloaded copy. The source build instructions below work independently of the release ZIP.
 
 **Settings → Automatic Updates** checks daily while the app is running. With this on, Sparkle can download a newer version in the background and install it when you quit. If the app stays open, Sparkle may prompt for a restart. Switch it off to use **Check for Updates…** only. That button is also in the clock’s right-click menu.
 
@@ -34,7 +34,7 @@ The interface uses the custom Neovim Dracula palette stored in `Sources/Dracula.
 
 Drag either clock to position it. Right-click to open the desktop controls and timetable. Hiding a desktop clock keeps it available in the menu bar.
 
-Market Pair remembers each clock's monitor and distance from its top-left corner for each set of connected displays. Disconnecting a monitor temporarily moves its clocks to an available screen. Reconnect the same displays to restore their layout, even if the primary display changed. You can drag the clocks while undocked without changing your docked layout. **Reset Positions** applies to the current set of displays. macOS manages placement of native WidgetKit widgets separately.
+Market Time Vim remembers each clock's monitor and distance from its top-left corner for each set of connected displays. Disconnecting a monitor temporarily moves its clocks to an available screen. Reconnect the same displays to restore their layout, even if the primary display changed. You can drag the clocks while undocked without changing your docked layout. **Reset Positions** applies to the current set of displays. macOS manages placement of native WidgetKit widgets separately.
 
 The white pointer marks the current minute on a 24-hour bar. The badge shows the active session and its full time range, including US sessions crossing midnight. **Next** shows the following trading session, its start and the time remaining. It skips breaks, weekends and scheduled closures.
 
@@ -42,7 +42,7 @@ Hover over a colored segment in a desktop clock or the menu bar panel to see its
 
 ## Native widgets
 
-Control-click the desktop, choose **Edit Widgets** and search for **Market Pair**. Native widgets have their own language selection in the gallery. Choose **US Market** or **Korea Market** for English, or **미국장** or **한국장** for Korean. Changing the app language leaves existing native widgets in their original language. Medium includes the next session. Small focuses on the current time and session. Hide the corresponding app cards in the menu bar to avoid duplicates.
+Control-click the desktop, choose **Edit Widgets** and search for **Market Time Vim**. Native widgets have their own language selection in the gallery. Choose **US Market** or **Korea Market** for English, or **미국장** or **한국장** for Korean. Changing the app language leaves existing native widgets in their original language. Medium includes the next session. Small focuses on the current time and session. Hide the corresponding app cards in the menu bar to avoid duplicates.
 
 The desktop clocks update every minute. The extension prepares two hours of minute-by-minute entries and requests a new timeline after one hour. macOS controls the actual display cadence.
 
@@ -61,7 +61,7 @@ Use macOS with Swift and the macOS SDK installed via Apple's Command Line Tools.
 ./build.sh
 ```
 
-The tests cover time zones, countdowns, overnight sessions, weekends, holiday schedules, early closes and timeline entries. Display tests simulate unplugging and reconnecting monitors, changing their arrangement, reducing resolution and resetting one layout. The tests also render the desktop and widget layouts to `.build/Preview.png` and the menu bar panel to `.build/Menu.png`. The app accepts `--show-panel` to open the clocks at launch. The build produces `.build/Market Pair.app` and verifies the signatures of the app and its sandboxed WidgetKit extension.
+The tests cover time zones, countdowns, overnight sessions, weekends, holiday schedules, early closes and timeline entries. Display tests simulate unplugging and reconnecting monitors, changing their arrangement, reducing resolution and resetting one layout. The tests also render the desktop and widget layouts to `.build/Preview.png` and the menu bar panel to `.build/Menu.png`. The app accepts `--show-panel` to open the clocks at launch. The build produces `.build/Market Time Vim.app` and verifies the signatures of the app and its sandboxed WidgetKit extension.
 
 ## Publishing a release
 

@@ -37,7 +37,7 @@ else
     "${git_auth[@]}" push origin "$commit:refs/heads/main"
     [[ "$(gh api "repos/$repo/commits/main" --jq .sha)" == "$commit" ]] || fail "Remote commit verification failed."
     gh release create "$tag" -R "$repo" --target "$commit" --latest \
-        --title "Market Pair $version" --notes-file RELEASE.md \
+        --title "Market Time Vim $version" --notes-file RELEASE.md \
         "$dist/Market-Pair.zip" "$dist/appcast.xml" "$dist/SHA256SUMS"
 fi
 [[ "$(gh api "repos/$repo/releases/latest" --jq .tag_name)" == "$tag" ]] || fail "The new release is not the latest public release."

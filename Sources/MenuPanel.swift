@@ -239,7 +239,7 @@ private struct PanelSettings: View {
             UpdateSettings(updates: commands.updates, language: language, check: commands.checkForUpdates)
             Spacer(minLength: 0)
             HStack {
-                Text(verbatim: "Market Pair " + commands.updates.version)
+                Text(verbatim: "Market Time Vim " + commands.updates.version)
                     .font(Dracula.mono(11.5)).foregroundStyle(Dracula.muted)
                 Spacer()
                 Button(language.quit, action: commands.quit)

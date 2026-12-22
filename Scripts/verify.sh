@@ -14,7 +14,7 @@ trap 'rm -rf "$work"' EXIT
 swiftc -module-cache-path .build/cache Tests/VerifyRelease.swift -o "$work/verify"
 "$work/verify" "$dist"
 ditto -xk "$dist/Market-Pair.zip" "$work"
-app="$work/Market Pair.app"
+app="$work/Market Time Vim.app"
 ext="$app/Contents/PlugIns/MarketPairWidgets.appex"
 cmp Support/App.plist "$app/Contents/Info.plist"
 cmp Support/Widgets.plist "$ext/Contents/Info.plist"

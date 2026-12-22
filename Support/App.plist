@@ -3,8 +3,8 @@
 <plist version="1.0"><dict>
     <key>CFBundleIdentifier</key><string>local.marketpair.desktop</string>
     <key>CFBundlePackageType</key><string>APPL</string>
-    <key>CFBundleName</key><string>Market Pair</string>
-    <key>CFBundleDisplayName</key><string>Market Pair</string>
+    <key>CFBundleName</key><string>Market Time Vim</string>
+    <key>CFBundleDisplayName</key><string>Market Time Vim</string>
     <key>CFBundleExecutable</key><string>MarketPair</string>
     <key>CFBundleIconFile</key><string>MarketPair.icns</string>
     <key>CFBundleDevelopmentRegion</key><string>en</string>

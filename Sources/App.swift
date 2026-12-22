@@ -105,6 +105,7 @@ private struct DesktopFace: View {
 final class MarketPair: NSObject, NSApplicationDelegate, NSMenuDelegate, NSPopoverDelegate {
     private var status: NSStatusItem!
     private let popover = NSPopover()
+    private var outsideClickMonitor: Any?
     private let updates = Updates()
     private var cards = [Market: DesktopCard]()
     private var pendingRestore: Task<Void, Never>?
@@ -122,7 +123,7 @@ final class MarketPair: NSObject, NSApplicationDelegate, NSMenuDelegate, NSPopov
         NSApp.appearance = NSAppearance(named: .darkAqua)
         status.button?.image = MarketMark.statusImage()
         status.button?.imageScaling = .scaleNone
-        status.button?.toolTip = "Market Pair"
+        status.button?.toolTip = "Market Time Vim"
         status.button?.target = self
         status.button?.action = #selector(togglePanel(_:))
         popover.behavior = .transient
@@ -183,7 +184,22 @@ final class MarketPair: NSObject, NSApplicationDelegate, NSMenuDelegate, NSPopov
         sender.highlight(popover.isShown)
     }
 
+    func popoverDidShow(_ notification: Notification) {
+        // A desktop click may leave the active app unchanged. Supplement
+        // .transient for clicks delivered to Finder or another process.
+        guard outsideClickMonitor == nil else { return }
+        outsideClickMonitor = NSEvent.addGlobalMonitorForEvents(
+            matching: [.leftMouseDown, .rightMouseDown, .otherMouseDown]
+        ) { [weak self] _ in
+            self?.popover.performClose(nil)
+        }
+    }
+
     func popoverDidClose(_ notification: Notification) {
+        if let outsideClickMonitor {
+            NSEvent.removeMonitor(outsideClickMonitor)
+            self.outsideClickMonitor = nil
+        }
         status.button?.highlight(false)
         popover.contentViewController = nil
     }
@@ -209,7 +225,7 @@ final class MarketPair: NSObject, NSApplicationDelegate, NSMenuDelegate, NSPopov
     }
 
     private func makeMenu() -> NSMenu {
-        let menu = NSMenu(title: "Market Pair")
+        let menu = NSMenu(title: "Market Time Vim")
         menu.delegate = self
         menuNeedsUpdate(menu)
         return menu
@@ -223,7 +239,7 @@ final class MarketPair: NSObject, NSApplicationDelegate, NSMenuDelegate, NSPopov
             item.state = checked ? .on : .off
             return item
         }
-        _ = item("Market Pair", nil)
+        _ = item("Market Time Vim", nil)
         let language = DisplayLanguage.saved()
         let schedule = NSMenu(title: language.today)
         for market in Market.allCases {

@@ -1,6 +1,6 @@
-# Market Pair 배포 안내
+# Market Time Vim 배포 안내
 
-앱만 설치하려면 `Release/Market-Pair.zip`을 풀고 **Market Pair.app**을 응용 프로그램 폴더로 옮기세요. Apple Silicon과 macOS 14 이상이 필요합니다. Apple 공증을 받지 않은 로컬 서명 앱이라 다른 Mac에서 첫 실행이 차단될 수 있습니다.
+앱만 설치하려면 `Release/Market-Pair.zip`을 풀고 **Market Time Vim.app**을 응용 프로그램 폴더로 옮기세요. Apple Silicon과 macOS 14 이상이 필요합니다. Apple 공증을 받지 않은 로컬 서명 앱이라 다른 Mac에서 첫 실행이 차단될 수 있습니다.
 
 ## 검증과 게시
 

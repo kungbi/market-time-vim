@@ -38,7 +38,7 @@ struct MarketMark: View {
             }
         }
         image.isTemplate = false
-        image.accessibilityDescription = "Market Pair trading hours"
+        image.accessibilityDescription = "Market Time Vim trading hours"
         return image
     }
 }

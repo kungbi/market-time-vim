@@ -7,7 +7,7 @@ case "${0##*/}" in
     Publish.command) action=publish ;;
     *) echo "Use the original Verify.command or Publish.command from the release kit." >&2; exit 1 ;;
 esac
-echo "Market Pair · kungbi/market-time-vim · $action"
+echo "Market Time Vim · kungbi/market-time-vim · $action"
 shasum -a 256 Market-Pair.bundle Market-Pair-Source.zip Release/*.{zip,xml} Release/{SHA256SUMS,source-tree} \
     Verify.command Publish.command README.ko.md RELEASE.md | cmp - Kit.sha256
 work=$(mktemp -d "${TMPDIR:-/tmp}/market-pair.XXXXXX")

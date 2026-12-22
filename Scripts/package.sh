@@ -1,9 +1,9 @@
 #!/bin/bash
-# Package an already built and signed Market Pair app. No network access needed.
+# Package an already built and signed Market Time Vim app. No network access needed.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 [[ -z "$(git status --porcelain)" ]] || { echo "Commit changes before packaging." >&2; exit 1; }
-app=".build/Market Pair.app"
+app=".build/Market Time Vim.app"
 info="$app/Contents/Info.plist"
 key="${MARKET_PAIR_SIGNING_KEY:-$HOME/.local/share/market-pair/signing/ed25519}"
 sign=.build/sparkle/bin/sign_update
@@ -32,10 +32,10 @@ cat > "$out/appcast.xml" <<EOF
 <?xml version="1.0" encoding="utf-8"?>
 <rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle">
   <channel>
-    <title>Market Pair</title>
+    <title>Market Time Vim</title>
     <sparkle:bundleIdentifier>local.marketpair.desktop</sparkle:bundleIdentifier>
     <item>
-      <title>Market Pair $version</title>
+      <title>Market Time Vim $version</title>
       <pubDate>$(LC_ALL=C date -u '+%a, %d %b %Y %H:%M:%S +0000')</pubDate>
       <sparkle:version>$build</sparkle:version>
       <sparkle:shortVersionString>$version</sparkle:shortVersionString>

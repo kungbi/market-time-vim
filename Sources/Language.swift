@@ -22,7 +22,7 @@ enum DisplayLanguage: String, CaseIterable {
     var login: String { text("Open at Login", "로그인 시 열기") }
     var checkUpdates: String { text("Check for Updates…", "업데이트 확인…") }
     var automaticUpdates: String { text("Automatic Updates", "자동 업데이트") }
-    var quit: String { text("Quit Market Pair", "Market Pair 종료") }
+    var quit: String { text("Quit Market Time Vim", "Market Time Vim 종료") }
 
     func marketName(_ market: Market) -> String {
         text(market.name, market == .us ? "미국장" : "한국장")

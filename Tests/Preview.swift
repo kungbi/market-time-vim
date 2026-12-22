@@ -3,7 +3,7 @@ import AppKit
 
 @main struct Preview {
     // Exercise the actual tracking view with local AppKit events. The user's pointer
-    // and the running Market Pair instance are never touched by the test.
+    // and the running Market Time Vim instance are never touched by the test.
     @MainActor static func checkHover(_ market: Market, date: Date, language: DisplayLanguage) throws {
         let card = ClockCard(market: market, date: date, language: language)
         let host = NSHostingView(rootView: card)

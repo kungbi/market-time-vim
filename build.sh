@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 cd "$(dirname "$0")"
-app=".build/Market Pair.app"
+app=".build/Market Time Vim.app"
 ext="$app/Contents/PlugIns/MarketPairWidgets.appex"
 flags=(-swift-version 5 -target "$(uname -m)-apple-macosx14.0" -module-cache-path .build/cache -parse-as-library -warnings-as-errors)
 sources=(Sources/Language.swift Sources/Dracula.swift Sources/Markets.swift Sources/TradingDay.swift Sources/HoursView.swift Sources/MarketView.swift)
