@@ -2,6 +2,7 @@
 # Package an already built and signed Market Pair app. No network access needed.
 set -euo pipefail
 cd "$(dirname "$0")/.."
+[[ -z "$(git status --porcelain)" ]] || { echo "Commit changes before packaging." >&2; exit 1; }
 app=".build/Market Pair.app"
 info="$app/Contents/Info.plist"
 key="${MARKET_PAIR_SIGNING_KEY:-$HOME/.local/share/market-pair/signing/ed25519}"
@@ -48,10 +49,10 @@ EOF
 "$sign" --ed-key-file "$key" "$out/appcast.xml"
 "$sign" --ed-key-file "$key" --verify "$out/appcast.xml"
 "$sign" --ed-key-file "$key" --verify "$out/$archive" "$signature"
-swiftc -module-cache-path .build/cache Tests/VerifyRelease.swift -o .build/verify-release
-.build/verify-release "$out"
 (cd "$out" && shasum -a 256 "$archive" appcast.xml > SHA256SUMS)
+git rev-parse 'HEAD^{tree}' > "$out/source-tree"
+./Scripts/verify.sh "$out"
 mkdir -p .build/release
-mv "$out/$archive" "$out/appcast.xml" "$out/SHA256SUMS" .build/release/
-git rev-parse 'HEAD^{tree}' > .build/release/source-tree
+rm -f .build/release/verified-commit
+mv "$out/$archive" "$out/appcast.xml" "$out/SHA256SUMS" "$out/source-tree" .build/release/
 echo "Verified release v$version (build $build) in .build/release"

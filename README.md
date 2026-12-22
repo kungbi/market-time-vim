@@ -71,7 +71,14 @@ Maintainers should increment both version fields in both plists, update `RELEASE
 ./build.sh test
 ./build.sh
 ./Scripts/package.sh
+./Scripts/verify.sh
+./Scripts/release-kit.sh
+```
+
+The package script signs the archive and feed under `.build/release`. The offline verifier uses the public key in the committed app plist and checks both signatures, the download URL, checksums, app and widget. The release kit in `.build/dist` contains those assets, the source ZIP, a Git bundle for recovery and two Finder commands. Keep the signing key separate. Run **Verify.command** to check the extracted kit offline. Use **Publish.command** to publish from the kit with GitHub CLI, or run the following from the prepared checkout.
+
+```sh
 ./Scripts/publish.sh
 ```
 
-The package script signs the archive and feed under `.build/release`. The publish script uses the active GitHub CLI account, pushes without force, publishes a versioned release and compares the downloaded assets with the signed originals. Only the ZIP, appcast and checksums are release assets.
+The publish script uses the active GitHub CLI account, pushes without force and publishes a versioned release. Only the app ZIP, appcast and checksums are release assets. It compares the uploaded assets and both public download URLs with the local files before recording `verified-commit`. Running it again for a published version only verifies the release. Inspect any interrupted draft or existing tag on GitHub before retrying.
